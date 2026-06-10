@@ -1,0 +1,6 @@
+{"timestamp":"2026-06-09T08:13:34.459738Z","level":"info","event":"DAG bundles loaded: dags-folder","logger":"airflow.dag_processing.bundles.manager.DagBundlesManager","filename":"manager.py","lineno":179}
+{"timestamp":"2026-06-09T08:13:34.460837Z","level":"info","event":"Filling up the DagBag from /opt/airflow/dags/excel_to_postgres_dag.py","logger":"airflow.models.dagbag.DagBag","filename":"dagbag.py","lineno":593}
+{"timestamp":"2026-06-09T08:13:35.015381Z","level":"warning","event":"The `airflow.operators.python.PythonOperator` attribute is deprecated. Please use `'airflow.providers.standard.operators.python.PythonOperator'`.","category":"DeprecatedImportWarning","filename":"/opt/airflow/dags/excel_to_postgres_dag.py","lineno":2,"logger":"py.warnings"}
+{"timestamp":"2026-06-09T08:13:35.074754Z","level":"info","event":"Valid : 89","logger":"task.stdout"}
+{"timestamp":"2026-06-09T08:13:35.075127Z","level":"info","event":"Invalid : 94","logger":"task.stdout"}
+{"timestamp":"2026-06-09T08:13:35.076430Z","level":"info","event":"Done. Returned value was: None","logger":"airflow.task.operators.airflow.providers.standard.operators.python.PythonOperator","filename":"python.py","lineno":218}

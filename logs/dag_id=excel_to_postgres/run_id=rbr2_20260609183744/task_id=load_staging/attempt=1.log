@@ -1,0 +1,6 @@
+{"timestamp":"2026-06-09T13:07:50.872898Z","level":"info","event":"DAG bundles loaded: dags-folder","logger":"airflow.dag_processing.bundles.manager.DagBundlesManager","filename":"manager.py","lineno":179}
+{"timestamp":"2026-06-09T13:07:50.874795Z","level":"info","event":"Filling up the DagBag from /opt/airflow/dags/excel_to_postgres_dag.py","logger":"airflow.models.dagbag.DagBag","filename":"dagbag.py","lineno":593}
+{"timestamp":"2026-06-09T13:07:51.611267Z","level":"warning","event":"The `airflow.operators.python.PythonOperator` attribute is deprecated. Please use `'airflow.providers.standard.operators.python.PythonOperator'`.","category":"DeprecatedImportWarning","filename":"/opt/airflow/dags/excel_to_postgres_dag.py","lineno":2,"logger":"py.warnings"}
+{"timestamp":"2026-06-09T13:07:51.651780Z","level":"warning","event":"empty cryptography key - values will not be stored encrypted.","logger":"airflow.models.crypto","filename":"crypto.py","lineno":82}
+{"timestamp":"2026-06-09T13:07:52.111610Z","level":"info","event":"Staged into stg_members -> inserted: 183, failed: 0","logger":"task.stdout"}
+{"timestamp":"2026-06-09T13:07:52.112618Z","level":"info","event":"Done. Returned value was: None","logger":"airflow.task.operators.airflow.providers.standard.operators.python.PythonOperator","filename":"python.py","lineno":218}

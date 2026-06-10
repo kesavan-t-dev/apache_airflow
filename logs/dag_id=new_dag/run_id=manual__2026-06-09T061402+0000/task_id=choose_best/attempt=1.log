@@ -1,0 +1,7 @@
+{"timestamp":"2026-06-09T06:14:07.674176Z","level":"info","event":"DAG bundles loaded: dags-folder","logger":"airflow.dag_processing.bundles.manager.DagBundlesManager","filename":"manager.py","lineno":179}
+{"timestamp":"2026-06-09T06:14:07.675122Z","level":"info","event":"Filling up the DagBag from /opt/airflow/dags/new_file.py","logger":"airflow.models.dagbag.DagBag","filename":"dagbag.py","lineno":593}
+{"timestamp":"2026-06-09T06:14:07.739807Z","level":"info","event":"Done. Returned value was: t_2","logger":"airflow.task.operators.airflow.providers.standard.decorators.branch_python._BranchPythonDecoratedOperator","filename":"python.py","lineno":218}
+{"timestamp":"2026-06-09T06:14:07.739947Z","level":"info","event":"Branch into t_2","logger":"airflow.task.operators.airflow.providers.standard.decorators.branch_python._BranchPythonDecoratedOperator","filename":"branch.py","lineno":44}
+{"timestamp":"2026-06-09T06:14:07.740557Z","level":"info","event":"Following branch {'t_2'}","logger":"airflow.task.operators.airflow.providers.standard.decorators.branch_python._BranchPythonDecoratedOperator","filename":"skipmixin.py","lineno":152}
+{"timestamp":"2026-06-09T06:14:07.740671Z","level":"info","event":"Skipping tasks [('t_3', -1)]","logger":"airflow.task.operators.airflow.providers.standard.decorators.branch_python._BranchPythonDecoratedOperator","filename":"skipmixin.py","lineno":191}
+{"timestamp":"2026-06-09T06:14:07.751338Z","level":"info","event":"Skipping downstream tasks.","logger":"task","filename":"task_runner.py","lineno":935}
