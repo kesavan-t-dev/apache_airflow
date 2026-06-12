@@ -1,0 +1,47 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: expense_postgres
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow
+      POSTGRES_DB: airflow
+    ports:
+      - "5433:5432"
+
+  airflow-init:
+    image: apache/airflow:3.1.1
+    depends_on:
+      - postgres
+    environment:
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
+    command: bash -c "airflow db migrate"
+    user: "50000:0"
+    restart: "no"
+
+  airflow:
+    image: apache/airflow:3.1.1
+    container_name: airflow_expense
+    depends_on:
+      airflow-init:
+        condition: service_completed_successfully
+    environment:
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
+      AIRFLOW_CONFIG: /opt/airflow/config/airflow.cfg
+      PYTHONPATH: /opt/airflow
+      _PIP_ADDITIONAL_REQUIREMENTS: openpyxl
+      # Connection for loading expense data into the HOST's local Postgres
+      AIRFLOW_CONN_POSTGRES_DB: postgresql://postgres:postgres@host.docker.internal:5432/airflow
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "8082:8080"
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./logs:/opt/airflow/logs
+      - ./plugins:/opt/airflow/plugins
+      - ./config:/opt/airflow/config
+      - ./scripts:/opt/airflow/scripts
+      - ./data:/opt/airflow/data
+    command: standalone
+    user: "50000:0"

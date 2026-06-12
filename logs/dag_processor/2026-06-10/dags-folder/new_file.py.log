@@ -1920,3 +1920,4 @@
 {"timestamp":"2026-06-10T14:12:06.412887Z","level":"info","event":"Filling up the DagBag from /opt/airflow/dags/new_file.py","logger":"airflow.models.dagbag.DagBag","filename":"dagbag.py","lineno":593}
 {"timestamp":"2026-06-10T14:12:21.582595Z","level":"info","event":"Filling up the DagBag from /opt/airflow/dags/new_file.py","logger":"airflow.models.dagbag.DagBag","filename":"dagbag.py","lineno":593}
 {"timestamp":"2026-06-10T14:12:36.706872Z","level":"info","event":"Filling up the DagBag from /opt/airflow/dags/new_file.py","logger":"airflow.models.dagbag.DagBag","filename":"dagbag.py","lineno":593}
+{"timestamp":"2026-06-10T15:32:52.470384Z","level":"info","event":"Filling up the DagBag from /opt/airflow/dags/new_file.py","logger":"airflow.models.dagbag.DagBag","filename":"dagbag.py","lineno":593}

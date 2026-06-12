@@ -1,0 +1,5 @@
+{"timestamp":"2026-06-11T13:20:31.383765Z","level":"info","event":"DAG bundles loaded: dags-folder","logger":"airflow.dag_processing.bundles.manager.DagBundlesManager","filename":"manager.py","lineno":179}
+{"timestamp":"2026-06-11T13:20:31.386206Z","level":"info","event":"Filling up the DagBag from /opt/airflow/dags/employee_expense_dag.py","logger":"airflow.models.dagbag.DagBag","filename":"dagbag.py","lineno":593}
+{"timestamp":"2026-06-11T13:20:32.157095Z","level":"warning","event":"empty cryptography key - values will not be stored encrypted.","logger":"airflow.models.crypto","filename":"crypto.py","lineno":82}
+{"timestamp":"2026-06-11T13:20:32.343319Z","level":"info","event":"Audit written for 200 records (batch 1781184023)","logger":"task.stdout"}
+{"timestamp":"2026-06-11T13:20:32.345731Z","level":"info","event":"Done. Returned value was: None","logger":"airflow.task.operators.airflow.providers.standard.operators.python.PythonOperator","filename":"python.py","lineno":218}
