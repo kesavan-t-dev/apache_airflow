@@ -1,30 +1,32 @@
-def validate_business_rules(**context):
-    """Step 4: Business Validation - per expense type limits."""
-    records = context['ti'].xcom_pull(task_ids='validate_schema', key='schema_valid') or []
-    previous_invalid = context['ti'].xcom_pull(task_ids='validate_schema', key='schema_invalid') or []
+LIMITS = {
+    "Travel": 5000,
+    "Food": 1000,
+    "Hotel": 10000,
+    "Fuel": 3000,
+    "Medical": 15000,
+    "Internet": 2000,
+    "Training": 8000,
+}
+
+
+def validate_business_rules_one(payload):
+    """Step 4: Business validation - per-expense-type limits + positive amount."""
+    file_name = payload.get("file_name", "?")
+    records = payload.get("valid", [])
+    invalid = list(payload.get("invalid", []))
 
     valid = []
-    invalid = list(previous_invalid)  # carry forward previous failures
-
-    limits = {
-        "Travel": 5000,
-        "Food": 1000,
-        "Hotel": 10000,
-        "Fuel": 3000,
-        "Medical": 15000,
-        "Internet": 2000,
-        "Training": 8000
-    }
-
     for rec in records:
         errors = []
         etype = rec.get("expense_type")
         amount = rec.get("expense_amount") or 0
 
         if amount <= 0:
-            errors.append(f"Invalid expense_amount {amount}: must be greater than zero")
+            errors.append(
+                f"Invalid expense_amount {amount}: must be greater than zero"
+            )
 
-        limit = limits.get(etype)
+        limit = LIMITS.get(etype)
         if limit is not None and amount > limit:
             errors.append(f"{etype} amount {amount} exceeds limit of {limit}")
 
@@ -34,6 +36,10 @@ def validate_business_rules(**context):
         else:
             valid.append(rec)
 
-    print(f"Business rules: {len(valid)} valid, {len(invalid)} invalid (cumulative)")
-    context['ti'].xcom_push(key="business_valid", value=valid)
-    context['ti'].xcom_push(key="business_invalid", value=invalid)
+    print(
+        f"[{file_name}] business: {len(valid)} valid, "
+        f"{len(invalid)} invalid (cumulative)"
+    )
+    payload["valid"] = valid
+    payload["invalid"] = invalid
+    return payload

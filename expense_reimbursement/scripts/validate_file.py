@@ -1,5 +1,11 @@
-def validate_file(**context):
-    """Step 1: File Validation (already mostly done in read). Just confirm and pass data."""
-    records = context['ti'].xcom_pull(task_ids='read_expense_excel', key='expense_data')
-    print(f"File validation passed. {len(records)} records proceeding to schema validation.")
-    context['ti'].xcom_push(key="validated_records", value=records)
+def validate_file_one(payload):
+    """Step 1: Per-file validation passthrough.
+
+    File existence, size, and required-column checks already happen inside
+    read_one_expense_file. This task is kept as a separate step so each
+    stage of the pipeline is visible in the Airflow UI.
+    """
+    file_name = payload.get("file_name", "?")
+    valid_count = len(payload.get("valid", []))
+    print(f"[{file_name}] file validation passed, {valid_count} records proceeding")
+    return payload

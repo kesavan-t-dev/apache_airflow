@@ -1,24 +1,26 @@
-def deduplicate(**context):
-    """Step 8: Deduplication within the batch.
+def deduplicate_one(payload):
+    """Step 8: Deduplication within a single file's batch.
+
     Same EmployeeID + ExpenseDate + ExpenseAmount + VendorName = duplicate.
-    First occurrence = PASS (if other validations passed), subsequent = SKIPPED.
+    First occurrence wins (status=PASS), the rest are SKIPPED.
+    Records that already failed earlier validation become REJECTED.
     """
-    valid_records = context['ti'].xcom_pull(task_ids='validate_lookup_approval', key='lookup_valid') or []
-    invalid_records = context['ti'].xcom_pull(task_ids='validate_lookup_approval', key='lookup_invalid') or []
+    file_name = payload.get("file_name", "?")
+    valid_records = payload.get("valid", [])
+    invalid_records = payload.get("invalid", [])
 
     seen = {}
-    approved = []       # PASS or WARNING
+    approved = []
     skipped = []
-    rejected = list(invalid_records)  # already failed validations
+    rejected = list(invalid_records)
 
     for rec in valid_records:
         key = (
             rec.get("employee_id"),
             rec.get("expense_date"),
             rec.get("expense_amount"),
-            rec.get("vendor_name")
+            rec.get("vendor_name"),
         )
-
         if key in seen:
             rec["status"] = "SKIPPED"
             rec["validation_errors"] = ["Duplicate expense in same upload batch"]
@@ -28,8 +30,15 @@ def deduplicate(**context):
             rec["status"] = "PASS"
             approved.append(rec)
 
-    print(f"Deduplication complete: {len(approved)} approved, {len(skipped)} skipped, {len(rejected)} rejected")
+    print(
+        f"[{file_name}] dedup: {len(approved)} approved, "
+        f"{len(skipped)} skipped, {len(rejected)} rejected"
+    )
 
-    context['ti'].xcom_push(key="approved_records", value=approved)
-    context['ti'].xcom_push(key="skipped_records", value=skipped)
-    context['ti'].xcom_push(key="rejected_records", value=rejected)
+    payload["approved"] = approved
+    payload["rejected"] = rejected
+    payload["skipped"] = skipped
+    # `valid` and `invalid` are no longer needed after split
+    payload.pop("valid", None)
+    payload.pop("invalid", None)
+    return payload

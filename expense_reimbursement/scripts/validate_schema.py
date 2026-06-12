@@ -1,13 +1,15 @@
-def validate_schema(**context):
-    """Step 2 + 3: Schema + Basic Data Type validation (simplified for demo)."""
-    records = context['ti'].xcom_pull(task_ids='validate_file', key='validated_records')
+def validate_schema_one(payload):
+    """Step 2 + 3: Schema + basic data-type validation.
+
+    Moves any record that fails a schema check from `valid` to `invalid`.
+    """
+    file_name = payload.get("file_name", "?")
+    records = payload.get("valid", [])
+    invalid = list(payload.get("invalid", []))
 
     valid = []
-    invalid = []
-
     for rec in records:
         errors = []
-        # Basic required field checks (schema level)
         if not rec.get("employee_id"):
             errors.append("Missing EmployeeID")
         if not rec.get("expense_id"):
@@ -21,6 +23,7 @@ def validate_schema(**context):
         else:
             valid.append(rec)
 
-    print(f"Schema validation: {len(valid)} valid, {len(invalid)} invalid")
-    context['ti'].xcom_push(key="schema_valid", value=valid)
-    context['ti'].xcom_push(key="schema_invalid", value=invalid)
+    print(f"[{file_name}] schema: {len(valid)} valid, {len(invalid)} invalid")
+    payload["valid"] = valid
+    payload["invalid"] = invalid
+    return payload

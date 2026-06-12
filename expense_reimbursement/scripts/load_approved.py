@@ -1,11 +1,13 @@
 from airflow.providers.postgres.hooks.postgres import PostgresHook
 
-def load_approved(**context):
-    """Load PASS and WARNING records into employee_expense (UPSERT style)."""
-    approved = context['ti'].xcom_pull(task_ids='deduplicate', key='approved_records') or []
+
+def load_approved_one(payload):
+    """Load PASS / WARNING records into expense.employee_expense (UPSERT)."""
+    file_name = payload.get("file_name", "?")
+    approved = payload.get("approved", [])
     if not approved:
-        print("No approved records to load.")
-        return
+        print(f"[{file_name}] no approved records to load")
+        return payload
 
     hook = PostgresHook(postgres_conn_id="postgres_db")
     conn = hook.get_conn()
@@ -37,14 +39,18 @@ def load_approved(**context):
                 status = EXCLUDED.status,
                 created_at = NOW()
         """, (
-            rec["employee_id"], rec["employee_name"], rec["department"], rec["manager_id"], rec["joining_date"],
-            rec["expense_id"], rec["expense_date"], rec["expense_type"], rec["expense_amount"], rec["currency"],
-            rec["vendor_name"], rec["receipt_available"], rec["approval_required"], rec["project_code"],
-            rec["cost_center"], rec["upload_batch_id"], rec.get("status", "PASS")
+            rec["employee_id"], rec["employee_name"], rec["department"],
+            rec["manager_id"], rec["joining_date"],
+            rec["expense_id"], rec["expense_date"], rec["expense_type"],
+            rec["expense_amount"], rec["currency"],
+            rec["vendor_name"], rec["receipt_available"], rec["approval_required"],
+            rec["project_code"], rec["cost_center"],
+            rec["upload_batch_id"], rec.get("status", "PASS"),
         ))
         loaded += 1
 
     conn.commit()
     cur.close()
     conn.close()
-    print(f"Loaded {loaded} approved records into employee_expense")
+    print(f"[{file_name}] loaded {loaded} approved records into employee_expense")
+    return payload

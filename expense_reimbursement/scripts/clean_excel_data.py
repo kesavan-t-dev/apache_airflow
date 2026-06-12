@@ -109,7 +109,7 @@ def clean():
 
     df["ExpenseAmount"] = df["ExpenseAmount"].astype(float).round(2)
 
-    df.to_excel(INPUT_FILE, index=False)
+    df.to_excel(INPUT_FILE, index = False)
 
     print("=" * 60)
     print("EXCEL CLEANUP REPORT")

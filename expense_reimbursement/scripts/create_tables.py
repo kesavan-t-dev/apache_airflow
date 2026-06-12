@@ -139,11 +139,14 @@ INSERT INTO expense.department_master (department, description) VALUES
 ON CONFLICT (department) DO NOTHING;
 """)
 
-# 6. Reconciliation report - one row per batch proving source ↔ target balance
+# 6. Reconciliation report - one row per (batch, file) proving source ↔ target balance.
+# Now keyed on (upload_batch_id, file_name) because a single DAG run can
+# fan out over many Excel files (dynamic task mapping), each getting its own batch.
 cursor.execute("""
 CREATE TABLE expense.reconciliation_report (
     id SERIAL PRIMARY KEY,
     upload_batch_id BIGINT,
+    file_name VARCHAR(200),
     source_count INT,
     approved_count INT,
     rejected_count INT,
@@ -156,7 +159,7 @@ CREATE TABLE expense.reconciliation_report (
     status VARCHAR(10),                -- PASS or FAIL
     mismatches TEXT,
     run_at TIMESTAMP DEFAULT NOW(),
-    CONSTRAINT uq_reconciliation_batch UNIQUE (upload_batch_id)
+    CONSTRAINT uq_reconciliation_batch_file UNIQUE (upload_batch_id, file_name)
 );
 """)
 
