@@ -4,7 +4,7 @@ def audit(**context):
     """Write every record's final status to expense_validation_audit for full traceability."""
     approved = context['ti'].xcom_pull(task_ids='deduplicate', key='approved_records') or []
     rejected = context['ti'].xcom_pull(task_ids='deduplicate', key='rejected_records') or []
-    skipped = context['ti'].xcom_pull(task_ids='deduplicate', key='skipped_records') or []
+    skipped  = context['ti'].xcom_pull(task_ids='deduplicate', key='skipped_records' ) or []
 
     hook = PostgresHook(postgres_conn_id="postgres_db")
     conn = hook.get_conn()

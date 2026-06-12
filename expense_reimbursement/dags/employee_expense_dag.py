@@ -11,6 +11,7 @@ from scripts.deduplicate import deduplicate
 from scripts.load_approved import load_approved
 from scripts.load_rejected import load_rejected
 from scripts.audit import audit
+from scripts.reconcile import reconcile
 
 
 with DAG(
@@ -67,6 +68,11 @@ with DAG(
         trigger_rule="all_done",
     )
 
+    reconcile_task = PythonOperator(
+        task_id="reconcile",
+        python_callable=reconcile,
+    )
+
     read_task >> file_task >> schema_task >> business_task >> lookup_task >> dedup_task
 
-    dedup_task >> [load_approved_task, load_rejected_task] >> audit_task
+    dedup_task >> [load_approved_task, load_rejected_task] >> audit_task >> reconcile_task

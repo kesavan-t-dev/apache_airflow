@@ -1,0 +1,4 @@
+{"timestamp":"2026-06-12T06:08:17.713573Z","level":"info","event":"DAG bundles loaded: dags-folder","logger":"airflow.dag_processing.bundles.manager.DagBundlesManager","filename":"manager.py","lineno":179}
+{"timestamp":"2026-06-12T06:08:17.714930Z","level":"info","event":"Filling up the DagBag from /opt/airflow/dags/employee_expense_dag.py","logger":"airflow.models.dagbag.DagBag","filename":"dagbag.py","lineno":593}
+{"timestamp":"2026-06-12T06:08:18.267235Z","level":"info","event":"Schema validation: 199 valid, 1 invalid","logger":"task.stdout"}
+{"timestamp":"2026-06-12T06:08:18.304835Z","level":"info","event":"Done. Returned value was: None","logger":"airflow.task.operators.airflow.providers.standard.operators.python.PythonOperator","filename":"python.py","lineno":218}

@@ -47,6 +47,7 @@ def read_expense_excel(**context):
     if missing:
         raise ValueError(f"FILE VALIDATION FAILED: Missing columns: {', '.join(missing)}")
 
+    batch_id = int(datetime.now().timestamp())
     records = []
     for idx, row in df.iterrows():
         records.append({
@@ -65,10 +66,20 @@ def read_expense_excel(**context):
             "approval_required": _str(row.get("ApprovalRequired")),
             "project_code": _str(row.get("ProjectCode")),
             "cost_center": _str(row.get("CostCenter")),
-            "upload_batch_id": int(datetime.now().timestamp()),
+            "upload_batch_id": batch_id,
             "created_date": datetime.now().isoformat(),
             "_raw_row_no": idx + 2   # Excel row number (1-indexed + header)
         })
 
-    print(f"Successfully read {len(records)} expense records from Excel")
+    source_count = len(records)
+    source_amount_sum = round(
+        sum((r["expense_amount"] or 0) for r in records), 2
+    )
+
+    print(f"Successfully read {source_count} expense records from Excel "
+          f"(batch={batch_id}, sum={source_amount_sum})")
+
     context['ti'].xcom_push(key="expense_data", value=records)
+    context['ti'].xcom_push(key="batch_id", value=batch_id)
+    context['ti'].xcom_push(key="source_count", value=source_count)
+    context['ti'].xcom_push(key="source_amount_sum", value=source_amount_sum)

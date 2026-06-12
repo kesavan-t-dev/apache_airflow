@@ -139,8 +139,29 @@ INSERT INTO expense.department_master (department, description) VALUES
 ON CONFLICT (department) DO NOTHING;
 """)
 
+# 6. Reconciliation report - one row per batch proving source ↔ target balance
+cursor.execute("""
+CREATE TABLE expense.reconciliation_report (
+    id SERIAL PRIMARY KEY,
+    upload_batch_id BIGINT,
+    source_count INT,
+    approved_count INT,
+    rejected_count INT,
+    skipped_count INT,
+    db_employee_expense_count INT,
+    db_employee_expense_reject_count INT,
+    db_audit_count INT,
+    source_amount_sum NUMERIC(16,2),
+    pipeline_amount_sum NUMERIC(16,2),
+    status VARCHAR(10),                -- PASS or FAIL
+    mismatches TEXT,
+    run_at TIMESTAMP DEFAULT NOW(),
+    CONSTRAINT uq_reconciliation_batch UNIQUE (upload_batch_id)
+);
+""")
+
 conn.commit()
-print("Schema 'expense' and all tables (including department_master with seed data) created successfully!")
+print("Schema 'expense' and all tables (including department_master with seed data and reconciliation_report) created successfully!")
 
 cursor.close()
 conn.close()
