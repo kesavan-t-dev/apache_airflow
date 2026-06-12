@@ -53,25 +53,25 @@ def reconcile_one(payload):
     mismatches = []
     if source_count != pipeline_total:
         mismatches.append(
-            f"Row count mismatch: source={source_count}, pipeline={pipeline_total}"
+            f"Row count mismatch: source = {source_count}, pipeline = {pipeline_total}"
         )
     if abs(source_amount_sum - pipeline_amount_sum) > 0.01:
         mismatches.append(
-            f"Amount sum mismatch: source={source_amount_sum}, "
-            f"pipeline={pipeline_amount_sum}"
+            f"Amount sum mismatch: source = {source_amount_sum}, "
+            f"pipeline = {pipeline_amount_sum}"
         )
     if db_app != approved_count:
         mismatches.append(
-            f"employee_expense count={db_app}, expected={approved_count}"
+            f"employee_expense count = {db_app}, expected = {approved_count}"
         )
     expected_reject = rejected_count + skipped_count
     if db_rej != expected_reject:
         mismatches.append(
-            f"employee_expense_reject count={db_rej}, expected={expected_reject}"
+            f"employee_expense_reject count = {db_rej}, expected = {expected_reject}"
         )
     if db_audit != source_count:
         mismatches.append(
-            f"expense_validation_audit count={db_audit}, expected={source_count}"
+            f"expense_validation_audit count = {db_audit}, expected = {source_count}"
         )
 
     status = "FAIL" if mismatches else "PASS"
@@ -106,27 +106,25 @@ def reconcile_one(payload):
     )
 
     print("=" * 70)
-    print(f"RECONCILIATION REPORT  (file={file_name}, batch_id={batch_id})")
+    print(f"RECONCILIATION REPORT  (file = {file_name}, batch_id = {batch_id})")
     print("=" * 70)
-    print(f"Source rows: {source_count}")
-    print(
-        f"Pipeline rows: {pipeline_total} "
-        f"(approved={approved_count}, rejected={rejected_count}, skipped={skipped_count})"
+    print(f"Source rows:{source_count}")
+    print(f"Pipeline rows:(approved = {approved_count}, rejected = {rejected_count}, skipped = {skipped_count})"
+        f"(approved = {approved_count}, rejected = {rejected_count}, skipped = {skipped_count})"
     )
-    print(f"DB employee_expense:        {db_app}")
-    print(f"DB employee_expense_reject: {db_rej}")
+    print(f"DB employee_expense:{db_app}")
+    print(f"DB employee_expense_reject:{db_rej}")
     print(f"DB expense_validation_audit:{db_audit}")
-    print(f"Source amount sum:   {source_amount_sum}")
-    print(f"Pipeline amount sum: {pipeline_amount_sum}")
-    print(f"STATUS: {status}")
+    print(f"Source amount sum:{source_amount_sum}")
+    print(f"Pipeline amount sum:{pipeline_amount_sum}")
+    print(f"STATUS:{status}")
     if mismatches:
         print("Mismatches:")
         for m in mismatches:
-            print(f"  - {m}")
+            print(f"-{m}")
     print("=" * 70)
 
     if mismatches:
         raise ValueError(
-            f"RECONCILIATION FAILED for file={file_name} batch={batch_id}: "
-            + "; ".join(mismatches)
+            f"RECONCILIATION FAILED for file = {file_name} batch = {batch_id}: {'; '.join(mismatches)}"
         )

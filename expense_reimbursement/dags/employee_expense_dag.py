@@ -5,34 +5,34 @@ Pipeline shape (every node below is a MAPPED task - one instance per file):
     discover_files                      <- runs once, returns list[file_path]
           |
           v
-    read_one  [N]
+    read_one  
           |
           v
-    validate_file  [N]
+    validate_file  
           |
           v
-    validate_schema  [N]
+    validate_schema  
           |
           v
-    validate_business_rules  [N]
+    validate_business_rules  
           |
           v
-    validate_lookup_approval  [N]
+    validate_lookup_approval  
           |
           v
-    deduplicate  [N]
+    deduplicate  
           |
           v
-    load_approved  [N]
+    load_approved  
           |
           v
-    load_rejected  [N]   (chained on load_approved so each file's loads
+    load_rejected     (chained on load_approved so each file's loads
           |               are kept on the same map_index; trigger_rule
           v               "all_done" means it still runs if load_approved
-    audit  [N]            partially fails)
+    audit              partially fails)
           |
           v
-    reconcile  [N]
+    reconcile  
 
 `N` is the number of .xlsx files dropped into /opt/airflow/data. The whole
 pipeline is generated from `discover_files()` at runtime, so adding a new
